@@ -1,6 +1,5 @@
 export type GalleryCategoryId =
   | "sala"
-  | "svadbe"
   | "matura"
   | "svedski-sto"
   | "hrana"
@@ -37,11 +36,6 @@ const CATEGORY_META: Array<Omit<GalleryCategory, "images">> = [
     description: "Okrugli i dugi stolovi, podijum za igru, svečani sto sa zavesom od lampica.",
   },
   {
-    id: "svadbe",
-    label: "Svadbe",
-    description: "Mladenački sto i dekoracija za najlepši dan.",
-  },
-  {
     id: "matura",
     label: "Matura",
     description: "Maturske večeri i dolazak maturanata u salu.",
@@ -63,51 +57,8 @@ const CATEGORY_META: Array<Omit<GalleryCategory, "images">> = [
   },
 ];
 
-// IMG-*.jpg files have opaque hash names, so they are categorized by hand from a
-// visual pass over the photos (apartment rooms, plated food, buffet spreads).
-const IMG_CATEGORY: Record<string, GalleryCategoryId> = {
-  "IMG-042915e299256b2dba8d31dbc65e9ebd-V.jpg": "hrana",
-  "IMG-0e32c1db94cba4fb0fa13e0e7c9cf576-V.jpg": "svedski-sto",
-  "IMG-118ffdc4c13f72765fca76cd5e39bbca-V.jpg": "svedski-sto",
-  "IMG-19ad60bdc7cf1f49f4358dfe5ce3be70-V.jpg": "svedski-sto",
-  "IMG-1db07caf244e5f1da46f1d55151f21f5-V.jpg": "svedski-sto",
-  "IMG-2209d6c3c0b9f59e7838fbd494dbcf7f-V.jpg": "hrana",
-  "IMG-30e1d56071fd5aefd8bd41616ef44b57-V.jpg": "hrana",
-  "IMG-33f4f58402fae2025c0dec6c235891c2-V.jpg": "svedski-sto",
-  "IMG-36d92de29a9267cd5a4dee278bd74a88-V.jpg": "hrana",
-  "IMG-3799252cdb17c5f991c06723f2d4bb43-V.jpg": "svedski-sto",
-  "IMG-3dc9cfa4f68105b06e079ba8d2838418-V.jpg": "svedski-sto",
-  "IMG-481467a5999afae26a24eb6d18d502e5-V.jpg": "apartman",
-  "IMG-484d45da5c1d847ca8e48f7e62e4e4c0-V.jpg": "hrana",
-  "IMG-52c84c881d0bcecb32c0bb197fd2d800-V.jpg": "svedski-sto",
-  "IMG-5b3492bd6d1134f5d0084731dc072456-V.jpg": "apartman",
-  "IMG-6734bd4e35a3552b3ece4cd03bcef9f3-V.jpg": "apartman",
-  "IMG-6d8b56625889aff09c5c1650b5096baa-V.jpg": "svedski-sto",
-  "IMG-704d8521e131332dbe6fdef2585b49dc-V.jpg": "sala",
-  "IMG-85a5f86d57287f61d7af6c3c5828e507-V.jpg": "apartman",
-  "IMG-8c190cc86201ba35825837718e71ee28-V.jpg": "apartman",
-  "IMG-8f1d0ecda6afdf44375d2dbca6c868ab-V.jpg": "hrana",
-  "IMG-938770552afb426b42a176b0795201e3-V.jpg": "svedski-sto",
-  "IMG-9fa7b5dd001b6721dcba41cc8302a8db-V.jpg": "hrana",
-  "IMG-a256ea5ae6105ae6e63a74e47eafc032-V.jpg": "apartman",
-  "IMG-a732e1f4a7361404a3aeceff355ddb34-V.jpg": "svedski-sto",
-  "IMG-a73447e74c7c647ebd7c80e433f9dea2-V.jpg": "svedski-sto",
-  "IMG-af5da011349b52b2807be84aa4e69752-V.jpg": "hrana",
-  "IMG-bda98ccc61541f6c736e6916436865cd-V.jpg": "svedski-sto",
-  "IMG-c74a77478957c45ae8ea8bd08e9f6134-V.jpg": "hrana",
-  "IMG-c8a06050e3642ab78b49b95d9a4fe1d2-V.jpg": "svedski-sto",
-  "IMG-d81216b442d33400d285ee87c4a3f1d0-V.jpg": "svedski-sto",
-  "IMG-dbb5f6b95b13fa92ab9fe439fcbc306c-V.jpg": "apartman",
-  "IMG-e450a424401fdd46dd8b592609d7e41a-V.jpg": "hrana",
-  "IMG-edb61e33f21fab38cf84ead060fec88d-V.jpg": "hrana",
-  "IMG-ee2a479731e62c74d8e77ddae85d49f6-V.jpg": "svedski-sto",
-  "IMG-f4d2305cdc8c020b6f6889f60deb6ac9-V.jpg": "svedski-sto",
-  "IMG-f64ac746528f82897b051473725aab66-V.jpg": "apartman",
-};
-
 const categoryAltMap: Record<GalleryCategoryId, string> = {
   sala: "Unutrašnjost svečane sale Borović",
-  svadbe: "Dekoracija za svadbu u sali Borović",
   matura: "Maturska veče u sali Borović",
   "svedski-sto": "Švedski sto u svečanoj sali Borović",
   hrana: "Jela u svečanoj sali Borović",
@@ -156,17 +107,16 @@ const compareByPreferredOrder = (a: string, b: string) => {
   return a.localeCompare(b, "sr-Latn");
 };
 
+// Category is read from each file's name prefix; wedding tables (mladen*) now
+// live under "sala" since the standalone svadbe category was removed.
 const classifyByName = (filename: string): GalleryCategoryId => {
   const name = filename.toLowerCase();
   if (/matur/.test(name)) return "matura";
-  if (/mladen/.test(name)) return "svadbe";
-  if (/predjelo/.test(name)) return "hrana";
-  if (/slatki/.test(name)) return "svedski-sto";
-  return "sala"; // hall interiors, decoration and generic shots
+  if (/apartman/.test(name)) return "apartman";
+  if (/svedski-sto|slatki/.test(name)) return "svedski-sto";
+  if (/hrana|predjelo/.test(name)) return "hrana";
+  return "sala"; // hall interiors, decoration, wedding tables and generic shots
 };
-
-const categoryOf = (filename: string): GalleryCategoryId =>
-  IMG_CATEGORY[filename] ?? classifyByName(filename);
 
 type CollectedImage = Omit<GalleryImage, "index">;
 
@@ -181,7 +131,7 @@ const collected: CollectedImage[] = Object.entries(imageModules)
     return true;
   })
   .map(({ filename, src }) => {
-    const category = categoryOf(filename);
+    const category = classifyByName(filename);
     const isImg = /^img-/i.test(filename);
     return {
       key: filename,

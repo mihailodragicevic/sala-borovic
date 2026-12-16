@@ -75,7 +75,7 @@ export const Footer = () => (
         </Link>
       </div>
       <div className="mt-6 text-center text-[10px] text-muted-foreground/60">
-        Powered by{" "}
+        Dizajn i razvoj: {" "}
         <a
           href="https://mihailodev.com"
           target="_blank"

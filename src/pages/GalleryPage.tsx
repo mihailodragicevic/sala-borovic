@@ -13,11 +13,24 @@ type Filter = "sve" | (typeof galleryCategories)[number]["id"];
 // Images shown per section in the "Sve" overview (1 large + 4 = tidy block).
 const PREVIEW_COUNT = 5;
 
-const GalleryTile = ({ image, big, onOpen }: { image: GalleryImage; big: boolean; onOpen: () => void }) => (
+const GalleryTile = ({
+  image,
+  big,
+  centered,
+  onOpen,
+}: {
+  image: GalleryImage;
+  big: boolean;
+  centered: boolean;
+  onOpen: () => void;
+}) => (
   <div
     className={cn(
       "reveal-up group relative cursor-pointer overflow-hidden rounded-2xl",
       big && "lg:col-span-2 lg:row-span-2",
+      // Orphan last tile (odd count) sits centered under the 2-col mobile grid
+      // instead of alone in the left column; mosaic is untouched from lg up.
+      centered && "col-span-2 mx-auto w-[calc(50%-0.5rem)] lg:col-span-1 lg:mx-0 lg:w-auto",
     )}
     onClick={onOpen}
     onKeyDown={(event) => {
@@ -122,7 +135,7 @@ const GalleryPage = () => {
 
       <section className="pb-28" ref={galleryRef}>
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap justify-center gap-3">
             <button
               onClick={() => setActiveFilter("sve")}
               className={cn(
@@ -187,6 +200,7 @@ const GalleryPage = () => {
                         key={image.key}
                         image={image}
                         big={index === 0}
+                        centered={index === images.length - 1 && images.length % 2 === 1}
                         onOpen={() => openModal(image.index)}
                       />
                     ))}
