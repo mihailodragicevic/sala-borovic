@@ -1,6 +1,6 @@
-import d1 from "@/assets/Ulaz u salu.webp";
+import d1 from "@/assets/Ulaz.webp";
 import d2 from "@/assets/Natpis dobrodošlice.webp";
-import d3 from "@/assets/Predjelo.webp";
+import d3 from "@/assets/hrana-img-10.webp";
 import d4 from "@/assets/Mladenački sto (bela dekoracija).webp";
 import d5 from "@/assets/Zelena dekoracija mladenačkog stola.webp";
 

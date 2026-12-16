@@ -16,8 +16,8 @@ import { PRIMARY_PHONE_DISPLAY, PRIMARY_PHONE_HREF } from "@/lib/contact";
 import weddingImage from "@/assets/Mladenci.webp";
 import birthdayImage from "@/assets/Matura.webp";
 import specialImage from "@/assets/Maturanti.webp";
-import appetizerImage from "@/assets/Predjelo.webp";
-import dessertImage from "@/assets/Slatki sto.webp";
+import appetizerImage from "@/assets/hrana-img-10.webp";
+import dessertImage from "@/assets/slatki-sto-1.webp";
 import flexibilityImage from "@/assets/Unutrasnjost sale.webp";
 
 const showcaseItems = [

@@ -1,6 +1,6 @@
 import img1 from "@/assets/Prvi deo sale.webp";
 import img2 from "@/assets/Dekoracija.webp";
-import img3 from "@/assets/Slatki sto.webp";
+import img3 from "@/assets/slatki-sto-1.webp";
 
 const blocks = [
   { img: img1, title: "Elegantan ambijent", text: "Prostor koji odiše rafinmanom - visoki plafoni, raskošno svetlo i pažljivo komponovani detalji." },
