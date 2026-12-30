@@ -66,15 +66,6 @@ export const Hero = () => {
         <div className="absolute inset-0 bg-gradient-to-br from-purple/20 via-transparent to-rose/20 mix-blend-overlay" />
       </div>
 
-      <div
-        className="absolute -left-20 -top-20 h-[480px] w-[480px] rounded-full blur-3xl opacity-40 animate-float-slow"
-        style={{ background: "radial-gradient(circle, hsl(290 80% 50% / 0.6), transparent 70%)", transform: "translate3d(var(--mx,0), var(--my,0), 0)" }}
-      />
-      <div
-        className="absolute bottom-0 right-0 h-[600px] w-[600px] rounded-full blur-3xl opacity-30 animate-float-slower"
-        style={{ background: "radial-gradient(circle, hsl(340 80% 55% / 0.6), transparent 70%)" }}
-      />
-
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-20 pt-32 lg:px-8">
         <div className="mx-auto max-w-4xl text-center lg:mx-0 lg:text-left">
           <div className="mb-7 inline-flex items-center gap-2 rounded-full px-4 py-1.5 glass animate-fade-in">

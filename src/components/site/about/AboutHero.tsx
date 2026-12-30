@@ -53,15 +53,6 @@ export const AboutHero = () => {
         <div className="absolute inset-0 bg-gradient-to-br from-purple/30 via-transparent to-rose/30 mix-blend-overlay" />
       </div>
 
-      <div
-        className="absolute -top-32 left-1/4 h-[520px] w-[520px] rounded-full blur-3xl opacity-40 animate-float-slow"
-        style={{ background: "radial-gradient(circle, hsl(290 80% 55% / 0.55), transparent 70%)" }}
-      />
-      <div
-        className="absolute bottom-0 right-0 h-[640px] w-[640px] rounded-full blur-3xl opacity-30 animate-float-slower"
-        style={{ background: "radial-gradient(circle, hsl(340 80% 55% / 0.55), transparent 70%)" }}
-      />
-
       <div className="relative z-10 max-w-5xl px-5 text-center lg:px-8">
         <div className="mb-8 text-xs uppercase tracking-[0.5em] text-primary/90 animate-fade-in">- Naša priča -</div>
         <h1 className="font-serif text-5xl leading-[1.02] tracking-tight animate-fade-in sm:text-6xl lg:text-8xl" style={{ animationDelay: "0.15s" }}>

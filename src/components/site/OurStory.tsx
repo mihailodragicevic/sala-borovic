@@ -9,7 +9,6 @@ const milestones = [
 
 export const OurStory = () => (
   <section className="relative py-28 lg:py-36 overflow-hidden">
-    <div className="absolute top-0 left-0 w-1/2 h-full opacity-30" style={{ background: "var(--gradient-radial)" }} />
     <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
       <SectionHeading
         eyebrow="Naša priča"

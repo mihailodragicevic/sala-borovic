@@ -24,24 +24,9 @@ const services = [
   },
 ];
 
-type ServicesProps = {
-  glowSide?: "left" | "right";
-};
-
-export const Services = ({ glowSide = "left" }: ServicesProps) => {
-  const glowPositionClass =
-    glowSide === "right"
-      ? "absolute right-[-8%] top-1/2 h-48 w-48 -translate-y-1/2 rounded-full opacity-60 md:right-[-20%] md:h-[92%] md:w-[46%] md:rounded-none md:opacity-55"
-      : "absolute left-[-8%] top-1/2 h-48 w-48 -translate-y-1/2 rounded-full opacity-60 md:left-[-20%] md:h-[92%] md:w-[46%] md:rounded-none md:opacity-55";
-
-  const glowBackground =
-    glowSide === "right"
-      ? "radial-gradient(circle at center, hsl(290 82% 58% / 0.5), transparent 64%)"
-      : "radial-gradient(circle at center, hsl(290 82% 58% / 0.5), transparent 64%)";
-
+export const Services = () => {
   return (
     <section id="ponude" className="relative overflow-hidden py-28 lg:py-36">
-      <div className={glowPositionClass} style={{ background: glowBackground }} />
       <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeading
           eyebrow="Ponude"

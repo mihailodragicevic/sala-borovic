@@ -125,11 +125,6 @@ export const AboutShowcase = () => {
         <div className="absolute inset-0 bg-gradient-to-br from-purple/30 via-transparent to-rose/30 mix-blend-overlay" />
       </div>
 
-      <div
-        className="absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl opacity-40 animate-float-slower"
-        style={{ background: "radial-gradient(circle, hsl(320 80% 55% / 0.5), transparent 70%)" }}
-      />
-
       <div className="relative z-10 flex h-full flex-col items-center justify-center px-5 text-center">
         <div className="reveal-up">
           <div className="mb-6 text-xs uppercase tracking-[0.5em] text-primary/90">Cinematic showcase</div>

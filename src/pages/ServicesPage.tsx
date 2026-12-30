@@ -112,18 +112,6 @@ const ServicesPage = () => (
         preloadImages={[appetizerImage]}
       />
       <section className="relative overflow-hidden pt-36">
-        <div
-          className="pointer-events-none absolute -left-36 top-8 h-[34rem] w-[34rem] rounded-full blur-3xl opacity-55"
-          style={{ background: "radial-gradient(circle, hsl(320 75% 60% / 0.52), transparent 72%)" }}
-        />
-        <div
-          className="pointer-events-none absolute -left-6 top-36 h-80 w-56 blur-3xl opacity-35"
-          style={{ background: "linear-gradient(180deg, hsl(290 75% 60% / 0.42), transparent 82%)" }}
-        />
-        <div
-          className="pointer-events-none absolute left-24 top-24 h-48 w-48 rounded-full blur-[90px] opacity-30"
-          style={{ background: "radial-gradient(circle, hsl(340 80% 65% / 0.36), transparent 68%)" }}
-        />
         <h1 className="sr-only">Ponude i dodatne opcije | Svečana sala Borović, Bogatić</h1>
         <div className="relative mx-auto max-w-7xl px-5 pb-16 lg:px-8 lg:pb-20">
           <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
@@ -243,18 +231,6 @@ const ServicesPage = () => (
       </section>
 
       <section className="relative overflow-hidden py-24 lg:py-32">
-        <div
-          className="pointer-events-none absolute -right-32 top-12 h-[32rem] w-[32rem] rounded-full blur-3xl opacity-50"
-          style={{ background: "radial-gradient(circle, hsl(332 84% 66% / 0.46), transparent 72%)" }}
-        />
-        <div
-          className="pointer-events-none absolute right-8 top-1/3 h-72 w-72 rounded-full blur-[120px] opacity-30"
-          style={{ background: "radial-gradient(circle, hsl(18 96% 74% / 0.34), transparent 68%)" }}
-        />
-        <div
-          className="pointer-events-none absolute right-24 top-16 h-44 w-44 rounded-full blur-[80px] opacity-28"
-          style={{ background: "radial-gradient(circle, hsl(352 95% 76% / 0.34), transparent 66%)" }}
-        />
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="reveal-up max-w-3xl">
             <div className="text-xs uppercase tracking-[0.35em] text-primary/85">Ponude</div>
@@ -371,18 +347,6 @@ const ServicesPage = () => (
       </section>
 
       <section className="relative overflow-hidden py-24 lg:py-32">
-        <div
-          className="pointer-events-none absolute -left-28 top-1/2 h-[36rem] w-[36rem] -translate-y-1/2 rounded-full blur-3xl opacity-46"
-          style={{ background: "radial-gradient(circle, hsl(342 84% 66% / 0.44), transparent 72%)" }}
-        />
-        <div
-          className="pointer-events-none absolute left-8 top-16 h-[24rem] w-36 blur-3xl opacity-30"
-          style={{ background: "linear-gradient(180deg, hsl(24 92% 72% / 0.4), transparent 82%)" }}
-        />
-        <div
-          className="pointer-events-none absolute left-24 top-40 h-56 w-56 rounded-full blur-[100px] opacity-24"
-          style={{ background: "radial-gradient(circle, hsl(36 92% 74% / 0.28), transparent 68%)" }}
-        />
         <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
             <div className="reveal-up group relative overflow-hidden rounded-[2rem] border border-border/70 shadow-soft">
@@ -454,15 +418,6 @@ const ServicesPage = () => (
                   "linear-gradient(145deg, hsl(270 24% 8%) 0%, hsl(270 20% 5%) 55%, hsl(290 26% 9%) 100%)",
               }}
             />
-            <div
-              className="absolute -left-16 top-1/2 h-64 w-64 -translate-y-1/2 rounded-full blur-3xl opacity-40 animate-float-slow"
-              style={{ background: "radial-gradient(circle, hsl(320 80% 60% / 0.5), transparent 70%)" }}
-            />
-            <div
-              className="absolute -right-16 bottom-0 h-72 w-72 rounded-full blur-3xl opacity-30 animate-float-slower"
-              style={{ background: "radial-gradient(circle, hsl(285 78% 56% / 0.45), transparent 70%)" }}
-            />
-
             <div className="relative flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-3xl">
                 <div className="text-xs uppercase tracking-[0.35em] text-primary/85">Rezervacije</div>

@@ -26,7 +26,6 @@ const values = [
 
 export const OurValues = () => (
   <section className="relative py-28 lg:py-36 overflow-hidden">
-    <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at 70% 50%, hsl(320 75% 60% / 0.08), transparent 60%)" }} />
     <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
       <SectionHeading
         eyebrow="Naša obećanja"

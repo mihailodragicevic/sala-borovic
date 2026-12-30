@@ -10,7 +10,6 @@ const items = [
 
 export const Benefits = () => (
   <section className="relative py-28 lg:py-36">
-    <div className="absolute top-0 right-0 w-1/3 h-full opacity-40" style={{ background: "var(--gradient-radial)" }} />
     <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
       <SectionHeading
         eyebrow="Zašto Borović"

@@ -4,7 +4,6 @@ import { PRIMARY_PHONE_DISPLAY, PRIMARY_PHONE_HREF } from "@/lib/contact";
 
 export const AboutFinalCta = () => (
   <section className="relative overflow-hidden py-32 lg:py-44">
-    <div className="absolute inset-0" style={{ background: "var(--gradient-radial)" }} />
     <div className="relative mx-auto max-w-4xl px-5 text-center lg:px-8">
       <div className="reveal-up">
         <div className="mb-8 text-xs uppercase tracking-[0.5em] text-primary/90">- Pozivnica -</div>
