@@ -1,87 +1,52 @@
-import { useEffect, useRef } from "react";
-import { Button } from "@/components/ui/button";
-import { Phone, Image as ImageIcon } from "lucide-react";
-import { Link } from "react-router-dom";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import hero from "@/assets/Unutrasnjost sale.webp";
+import { Title } from "@/components/motion/Title";
+import { EASE_OUT } from "@/components/motion/config";
+import { Cta } from "../Cta";
 
+/** Naslov, pa fotografija sale koja se širi do ivica ekrana dok se skroluje. */
 export const AboutHero = () => {
   const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
-
-    if (prefersReducedMotion || !isDesktop) {
-      return;
-    }
-
-    let frameId = 0;
-
-    const applyTransform = () => {
-      const y = window.scrollY;
-      ref.current?.style.setProperty("transform", `translate3d(0, ${y * 0.18}px, 0) scale(${1.04 + y * 0.00012})`);
-    };
-
-    const onScroll = () => {
-      if (frameId) {
-        window.cancelAnimationFrame(frameId);
-      }
-      frameId = window.requestAnimationFrame(applyTransform);
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    applyTransform();
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.cancelAnimationFrame(frameId);
-    };
-  }, []);
+  const reducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 12%"] });
+  const clipPath = useTransform(
+    scrollYProgress,
+    [0, 1],
+    reducedMotion ? ["inset(0% 0% 0% 0%)", "inset(0% 0% 0% 0%)"] : ["inset(12% 22% 0% 22%)", "inset(0% 0% 0% 0%)"],
+  );
+  const y = useTransform(scrollYProgress, [0, 1], reducedMotion ? ["0%", "0%"] : ["-8%", "0%"]);
 
   return (
-    <section className="grain relative flex min-h-[100svh] items-center justify-center overflow-hidden">
-      <div ref={ref} className="absolute inset-0 will-change-transform">
-        <img
+    <section className="overflow-hidden pt-36 lg:pt-48">
+      <div className="shell flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+        <Title as="h1" immediate text="Mesto gde svaki trenutak postaje uspomena" className="title-xl max-w-[13ch]" />
+        <div className="lg:max-w-[23rem] lg:pb-3">
+          <p className="lead text-foreground/85">Elegantan ambijent u srcu Mačve, kreiran za proslave koje se pamte.</p>
+          <div className="mt-8">
+            <Cta to="/galerija" variant="line">Pogledajte galeriju</Cta>
+          </div>
+        </div>
+      </div>
+
+      <motion.div
+        ref={ref}
+        className="relative mt-14 aspect-[4/5] overflow-hidden sm:aspect-[16/10] lg:mt-20 lg:aspect-[16/8.5]"
+        style={{ clipPath }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.9, ease: EASE_OUT, delay: 0.45 }}
+      >
+        <motion.img
           src={hero}
-          alt="Cinematic enterijer Sale Borović"
-          className="absolute inset-0 h-full w-full object-cover"
+          alt="Unutrašnjost sale Borović sa postavljenim stolovima"
+          className="absolute inset-x-0 -top-[6%] h-[112%] w-full object-cover object-[50%_62%]"
+          style={{ y }}
           fetchPriority="high"
           decoding="async"
           sizes="100vw"
         />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, hsl(270 30% 4% / 0.55) 0%, hsl(270 30% 4% / 0.75) 60%, hsl(270 30% 4%) 100%)" }} />
-        <div className="absolute inset-0 bg-gradient-to-br from-purple/30 via-transparent to-rose/30 mix-blend-overlay" />
-      </div>
-
-      <div className="relative z-10 max-w-5xl px-5 text-center lg:px-8">
-        <div className="mb-8 text-xs uppercase tracking-[0.5em] text-primary/90 animate-fade-in">- Naša priča -</div>
-        <h1 className="font-serif text-5xl leading-[1.02] tracking-tight animate-fade-in sm:text-6xl lg:text-8xl" style={{ animationDelay: "0.15s" }}>
-          Mesto gde svaki
-          <br />
-          <span className="text-gradient italic">trenutak</span> postaje uspomena.
-        </h1>
-        <p className="mx-auto mt-8 max-w-2xl text-lg font-light leading-relaxed text-foreground/80 animate-fade-in lg:text-xl" style={{ animationDelay: "0.3s" }}>
-          Elegantan ambijent kreiran za proslave koje se pamte u srcu Mačve.
-        </p>
-        <div className="mt-10 flex flex-col justify-center gap-4 animate-fade-in sm:flex-row" style={{ animationDelay: "0.45s" }}>
-          <Button asChild variant="hero" size="xl" className="animate-pulse-glow">
-            <Link to="/galerija">
-              <ImageIcon className="h-5 w-5" />
-              Pogledajte galeriju
-            </Link>
-          </Button>
-          <Button asChild variant="glass" size="xl">
-            <Link to="/kontakt">
-              <Phone className="h-5 w-5" />
-              Kontaktirajte nas
-            </Link>
-          </Button>
-        </div>
-      </div>
-
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-xs uppercase tracking-[0.4em] text-muted-foreground opacity-70">
-        Skrolujte
-      </div>
+      </motion.div>
     </section>
   );
 };
