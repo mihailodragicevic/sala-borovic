@@ -2,59 +2,49 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Boje su uzete iz same sale:
+  - patlidžan (background): ljubičasto svetlo u sali uveče
+  - slonovača (foreground / paper): stolnjaci i presvlake stolica
+  - zlatna (primary): okviri stolica
+  - lila (lilac): LED svetlo oko plafona, samo za fokus i sitne detalje
+*/
 @layer base {
   :root {
-    --background: 270 20% 4%;
-    --foreground: 320 20% 96%;
+    --background: 275 33% 10%;
+    --foreground: 36 43% 93%;
+    --deep: 272 35% 7%;
 
-    --card: 270 20% 7%;
-    --card-foreground: 320 20% 96%;
+    --card: 271 31% 14%;
+    --card-foreground: 36 43% 93%;
+    --popover: 271 31% 13%;
+    --popover-foreground: 36 43% 93%;
 
-    --popover: 270 20% 6%;
-    --popover-foreground: 320 20% 96%;
+    --primary: 39 51% 69%;
+    --primary-foreground: 275 38% 12%;
 
-    --primary: 320 75% 60%;
-    --primary-foreground: 270 20% 4%;
+    --lilac: 270 55% 80%;
+    --paper: 36 42% 92%;
+    --ink: 275 38% 14%;
+    --ink-muted: 275 14% 34%;
 
-    --primary-glow: 290 80% 65%;
-    --accent-rose: 340 80% 65%;
-    --accent-purple: 275 70% 55%;
-    --gold: 38 60% 60%;
+    --secondary: 271 28% 18%;
+    --secondary-foreground: 36 43% 93%;
+    --muted: 271 24% 19%;
+    --muted-foreground: 276 14% 75%;
+    --accent: 271 28% 22%;
+    --accent-foreground: 36 43% 93%;
+    --destructive: 0 70% 60%;
+    --destructive-foreground: 36 43% 93%;
 
-    --secondary: 270 15% 12%;
-    --secondary-foreground: 320 20% 96%;
+    --border: 272 18% 27%;
+    --input: 272 18% 32%;
+    --ring: 270 55% 80%;
 
-    --muted: 270 15% 14%;
-    --muted-foreground: 280 10% 65%;
-
-    --accent: 290 50% 25%;
-    --accent-foreground: 320 20% 96%;
-
-    --destructive: 0 70% 55%;
-    --destructive-foreground: 320 20% 96%;
-
-    --border: 280 20% 16%;
-    --input: 280 20% 16%;
-    --ring: 320 75% 60%;
-
-    --radius: 0.875rem;
-
-    --gradient-primary: linear-gradient(135deg, hsl(340 80% 65%) 0%, hsl(290 75% 55%) 100%);
-    --gradient-hero: linear-gradient(180deg, hsl(270 30% 4% / 0.4) 0%, hsl(270 30% 4% / 0.85) 60%, hsl(270 30% 4%) 100%);
-    --gradient-radial: radial-gradient(ellipse at top, hsl(290 70% 35% / 0.35), transparent 60%);
-    --gradient-glow: radial-gradient(circle at center, hsl(320 75% 60% / 0.4), transparent 70%);
-    --gradient-text: linear-gradient(135deg, hsl(340 90% 75%), hsl(290 80% 70%));
-    --gradient-card: linear-gradient(145deg, hsl(270 20% 9%) 0%, hsl(270 25% 5%) 100%);
-
-    --shadow-glow: 0 0 60px hsl(320 75% 60% / 0.35);
-    --shadow-elegant: 0 25px 60px -15px hsl(290 80% 30% / 0.5);
-    --shadow-soft: 0 10px 40px -10px hsl(270 50% 5% / 0.6);
-
-    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    --radius: 4px;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
@@ -62,133 +52,235 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-background text-foreground antialiased;
-    font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
-    background-image:
-      radial-gradient(ellipse 80% 50% at 50% -20%, hsl(290 70% 30% / 0.25), transparent),
-      radial-gradient(ellipse 60% 50% at 100% 100%, hsl(340 70% 35% / 0.15), transparent);
-    background-attachment: fixed;
+    @apply bg-background font-sans text-foreground antialiased;
+    font-size: 1.1875rem;
+    line-height: 1.6;
+    font-variant-numeric: lining-nums;
   }
   img {
     display: block;
   }
-  h1, h2, h3, h4 {
-    font-family: 'Cormorant Garamond Variable', 'Cormorant Garamond', serif;
-    font-weight: 500;
-    letter-spacing: -0.01em;
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif;
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
   ::selection {
-    background: hsl(var(--primary) / 0.4);
+    background: hsl(var(--lilac) / 0.35);
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[82rem] px-5 sm:px-8 lg:px-12;
+  }
+  .title-xl {
+    @apply font-serif;
+    font-size: clamp(2.75rem, 1.6rem + 4.6vw, 5.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+  }
+  .title-lg {
+    @apply font-serif;
+    font-size: clamp(2.125rem, 1.5rem + 2.4vw, 3.5rem);
+    line-height: 1.14;
+    letter-spacing: -0.01em;
+  }
+  .title-md {
+    @apply font-serif;
+    font-size: clamp(1.625rem, 1.3rem + 1.1vw, 2.25rem);
+    line-height: 1.2;
+  }
+  .lead {
+    font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.4375rem);
+    line-height: 1.5;
+  }
+
+  /*
+    Oblik svečane pozivnice: uvučeni uglovi i tanka linija po ivici.
+    .scoop::before je papir (boja --fill), .scoop::after je linija (--line).
+    Koriste ga dugmad, jelovnik i pozivnica za rezervaciju.
+  */
+  .scoop {
+    --r: 7px;
+    --k: 0px;
+    --fill: transparent;
+    --line: transparent;
+    position: relative;
+    isolation: isolate;
+  }
+  .scoop::before,
+  .scoop::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    background-repeat: no-repeat;
+  }
+  .scoop::before {
+    inset: 0;
+    z-index: -1;
+    background-image:
+      radial-gradient(circle at 0 0, transparent var(--r), var(--fill) calc(var(--r) + 0.7px)),
+      radial-gradient(circle at 100% 0, transparent var(--r), var(--fill) calc(var(--r) + 0.7px)),
+      radial-gradient(circle at 100% 100%, transparent var(--r), var(--fill) calc(var(--r) + 0.7px)),
+      radial-gradient(circle at 0 100%, transparent var(--r), var(--fill) calc(var(--r) + 0.7px));
+    background-size: calc(50% + 0.5px) calc(50% + 0.5px);
+    background-position: 0 0, 100% 0, 100% 100%, 0 100%;
+  }
+  .scoop::after {
+    --a: calc(var(--r) + 1.5px);
+    inset: var(--k);
+    background-image:
+      radial-gradient(circle at 0 0, transparent calc(var(--r) - 0.8px), var(--line) var(--r), transparent calc(var(--r) + 1px)),
+      radial-gradient(circle at 100% 0, transparent calc(var(--r) - 0.8px), var(--line) var(--r), transparent calc(var(--r) + 1px)),
+      radial-gradient(circle at 100% 100%, transparent calc(var(--r) - 0.8px), var(--line) var(--r), transparent calc(var(--r) + 1px)),
+      radial-gradient(circle at 0 100%, transparent calc(var(--r) - 0.8px), var(--line) var(--r), transparent calc(var(--r) + 1px)),
+      linear-gradient(var(--line), var(--line)),
+      linear-gradient(var(--line), var(--line)),
+      linear-gradient(var(--line), var(--line)),
+      linear-gradient(var(--line), var(--line));
+    background-size:
+      var(--a) var(--a), var(--a) var(--a), var(--a) var(--a), var(--a) var(--a),
+      calc(100% - 2 * var(--r)) 1px, calc(100% - 2 * var(--r)) 1px,
+      1px calc(100% - 2 * var(--r)), 1px calc(100% - 2 * var(--r));
+    background-position:
+      0 0, 100% 0, 100% 100%, 0 100%,
+      50% 0, 50% 100%, 0 50%, 100% 50%;
+  }
+
+  /* Dugmad */
+  .btn {
+    @apply inline-flex items-center justify-center whitespace-nowrap font-serif;
+    font-size: 1.125rem;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    transition: color 0.35s var(--ease-out), transform 0.2s var(--ease-out);
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn::before {
+    transition: clip-path 0.55s var(--ease-out), filter 0.35s var(--ease-out);
+  }
+  .btn::after {
+    transition: inset 0.35s var(--ease-out), opacity 0.35s var(--ease-out);
+  }
+  .btn-gold,
+  .btn-ink {
+    --k: 4px;
+  }
+  .btn-gold {
+    --fill: hsl(var(--primary));
+    --line: hsl(var(--primary-foreground) / 0.5);
+    color: hsl(var(--primary-foreground));
+  }
+  .btn-ink {
+    --fill: hsl(var(--ink));
+    --line: hsl(var(--primary) / 0.65);
+    color: hsl(var(--paper));
+  }
+  .btn-line {
+    --fill: hsl(var(--primary));
+    --line: hsl(var(--primary) / 0.75);
     color: hsl(var(--foreground));
   }
-}
+  .btn-line::before {
+    clip-path: inset(100% 0 0 0);
+  }
+  @media (hover: hover) {
+    .btn-gold:hover::before {
+      filter: brightness(1.1);
+    }
+    .btn-ink:hover::before {
+      filter: brightness(1.5);
+    }
+    .btn-gold:hover::after,
+    .btn-ink:hover::after {
+      inset: 6px;
+    }
+    .btn-line:hover {
+      color: hsl(var(--primary-foreground));
+    }
+    .btn-line:hover::before {
+      clip-path: inset(0 0 0 0);
+    }
+  }
 
-@layer utilities {
-  .text-gradient {
+  /* Dugme + telefon: u uskoj koloni jedno ispod drugog, u širokoj u istom redu. */
+  .actions {
+    container-type: inline-size;
+  }
+  .actions-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .phone-line {
+    @apply inline-flex flex-col items-center gap-1.5 whitespace-nowrap;
+    line-height: 1.1;
+  }
+  .phone-line-number {
+    @apply font-serif;
+    font-size: 1.375rem;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    padding-bottom: 3px;
+    transition: background-size 0.5s var(--ease-out);
+  }
+  .phone-line:hover .phone-line-number,
+  .phone-line:focus-visible .phone-line-number {
+    background-size: 100% 1px;
+  }
+  @container (min-width: 29rem) {
+    .actions-row {
+      flex-direction: row;
+      align-items: center;
+      gap: 1.75rem;
+    }
+    .phone-line {
+      align-items: flex-start;
+      padding-left: 1.75rem;
+      border-left: 1px solid hsl(var(--border));
+    }
+  }
+
+  .paper-card {
+    --r: 22px;
+    --k: 12px;
+    --fill: hsl(var(--paper));
+    --line: hsl(var(--ink) / 0.4);
+    color: hsl(var(--ink));
+  }
+  .paper-card .phone-line {
+    border-color: hsl(var(--ink) / 0.25);
+  }
+
+  .text-link {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 0.5s var(--ease-out), color 0.3s;
+  }
+  .text-link:hover {
+    background-size: 0 1px;
+    background-position: 100% 100%;
+  }
+
+  /* Crni kvadratić sa podnih pločica u sali */
+  .tile {
     display: inline-block;
-    background: var(--gradient-text);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    padding-inline: 0.08em;
-    margin-inline: -0.08em;
-    padding-block: 0.08em;
-    margin-block: -0.08em;
-  }
-  .bg-gradient-primary { background: var(--gradient-primary); }
-  .shadow-glow { box-shadow: var(--shadow-glow); }
-  .shadow-elegant { box-shadow: var(--shadow-elegant); }
-  .shadow-soft { box-shadow: var(--shadow-soft); }
-  .glass {
-    background: hsl(270 20% 6% / 0.65);
-    backdrop-filter: blur(18px) saturate(150%);
-    -webkit-backdrop-filter: blur(18px) saturate(150%);
-    border: 1px solid hsl(280 30% 25% / 0.3);
-  }
-  .grain::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.04;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  .reveal-up {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.9s var(--transition-smooth), transform 0.9s var(--transition-smooth);
-  }
-  .reveal-up.in-view {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .reveal-left {
-    opacity: 0;
-    transform: translateX(-80px);
-    transition: opacity 1s var(--transition-smooth), transform 1s var(--transition-smooth);
-  }
-  .reveal-right {
-    opacity: 0;
-    transform: translateX(80px);
-    transition: opacity 1s var(--transition-smooth), transform 1s var(--transition-smooth);
-  }
-  .reveal-left.in-view,
-  .reveal-right.in-view {
-    opacity: 1;
-    transform: translateX(0);
-  }
-  .hover-lift {
-    transition: transform 0.5s var(--transition-smooth), box-shadow 0.5s var(--transition-smooth);
-  }
-  .hover-lift:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--shadow-elegant);
-  }
-  .content-auto {
-    content-visibility: auto;
-    contain-intrinsic-size: 900px;
-  }
-}
-
-@keyframes float-slow {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(20px, -30px) scale(1.05); }
-}
-@keyframes float-slower {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(-30px, 20px) scale(1.08); }
-}
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-@keyframes testimonial-progress {
-  0% { transform: scaleX(1); }
-  100% { transform: scaleX(0); }
-}
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 30px hsl(320 75% 60% / 0.4); }
-  50% { box-shadow: 0 0 60px hsl(320 75% 60% / 0.7); }
-}
-.animate-testimonial-progress { animation: testimonial-progress 6s linear forwards; }
-.animate-float-slow { animation: float-slow 14s ease-in-out infinite; }
-.animate-float-slower { animation: float-slower 18s ease-in-out infinite; }
-.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
-
-@media (max-width: 768px) {
-  body {
-    background-attachment: scroll;
-  }
-
-  .glass {
-    backdrop-filter: blur(12px) saturate(125%);
-    -webkit-backdrop-filter: blur(12px) saturate(125%);
-  }
-
-  .animate-float-slow,
-  .animate-float-slower,
-  .animate-pulse-glow {
-    animation: none;
+    width: 7px;
+    height: 7px;
+    transform: rotate(45deg);
+    background: currentColor;
   }
 }
 
@@ -196,27 +288,11 @@
   html {
     scroll-behavior: auto;
   }
-
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-
-  .reveal-up,
-  .reveal-left,
-  .reveal-right {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  .animate-float-slow,
-  .animate-float-slower,
-  .animate-pulse-glow {
-    animation: none !important;
   }
 }

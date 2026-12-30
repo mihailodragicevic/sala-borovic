@@ -13,10 +13,8 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@fontsource-variable/cormorant-garamond": "^5.2.6",
-    "@fontsource-variable/inter": "^5.2.8",
-    "@fontsource/cormorant-garamond": "^5.2.11",
-    "@fontsource/inter": "^5.2.8",
+    "@fontsource/alegreya-sans": "^6.0.1",
+    "@fontsource/gilda-display": "^6.0.1",
     "@hookform/resolvers": "^3.10.0",
     "@radix-ui/react-accordion": "^1.2.11",
     "@radix-ui/react-alert-dialog": "^1.1.14",
@@ -53,6 +51,7 @@
     "input-otp": "^1.4.2",
     "libphonenumber-js": "^1.12.42",
     "lucide-react": "^0.462.0",
+    "motion": "^15.0.4",
     "next-themes": "^0.3.0",
     "react": "^18.3.1",
     "react-day-picker": "^8.10.1",
