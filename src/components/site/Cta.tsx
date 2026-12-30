@@ -40,9 +40,16 @@ export const PhoneLine = ({ label = "ili nas pozovite", className }: { label?: s
   </a>
 );
 
+type ActionsProps = {
+  children: React.ReactNode;
+  className?: string;
+  /** Za kratke natpise na dugmetu: prelazi u jedan red i u užoj koloni. */
+  short?: boolean;
+};
+
 /** Red sa dugmetom i telefonom. U uskoj koloni se slaže vertikalno umesto da lomi tekst. */
-export const Actions = ({ children, className }: { children: React.ReactNode; className?: string }) => (
-  <div className={cn("actions", className)}>
+export const Actions = ({ children, className, short = false }: ActionsProps) => (
+  <div className={cn(short ? "actions-short" : "actions", className)}>
     <div className="actions-row">{children}</div>
   </div>
 );

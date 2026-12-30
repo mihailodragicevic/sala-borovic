@@ -129,13 +129,19 @@
   .scoop::before {
     inset: 0;
     z-index: -1;
-    background-image:
-      radial-gradient(circle at 0 0, transparent var(--r), var(--fill) calc(var(--r) + 0.7px)),
-      radial-gradient(circle at 100% 0, transparent var(--r), var(--fill) calc(var(--r) + 0.7px)),
-      radial-gradient(circle at 100% 100%, transparent var(--r), var(--fill) calc(var(--r) + 0.7px)),
-      radial-gradient(circle at 0 100%, transparent var(--r), var(--fill) calc(var(--r) + 0.7px));
-    background-size: calc(50% + 0.5px) calc(50% + 0.5px);
-    background-position: 0 0, 100% 0, 100% 100%, 0 100%;
+    background-color: var(--fill);
+  }
+  /* Uglovi se isecaju maskom preko cele površine, bez spojeva na sredini. */
+  @supports (mask-composite: intersect) {
+    .scoop::before {
+      mask-image:
+        radial-gradient(circle at 0 0, transparent var(--r), #000 calc(var(--r) + 0.7px)),
+        radial-gradient(circle at 100% 0, transparent var(--r), #000 calc(var(--r) + 0.7px)),
+        radial-gradient(circle at 100% 100%, transparent var(--r), #000 calc(var(--r) + 0.7px)),
+        radial-gradient(circle at 0 100%, transparent var(--r), #000 calc(var(--r) + 0.7px));
+      mask-composite: intersect;
+      mask-repeat: no-repeat;
+    }
   }
   .scoop::after {
     --a: calc(var(--r) + 1.5px);
@@ -218,7 +224,10 @@
 
   /* Dugme + telefon: u uskoj koloni jedno ispod drugog, u širokoj u istom redu. */
   .actions {
-    container-type: inline-size;
+    container: actions / inline-size;
+  }
+  .actions-short {
+    container: actions-short / inline-size;
   }
   .actions-row {
     display: flex;
@@ -240,7 +249,20 @@
   .phone-line:focus-visible .phone-line-number {
     background-size: 100% 1px;
   }
-  @container (min-width: 29rem) {
+  /* Red tek kad stanu i dugme i broj. Kraćim natpisima treba manje mesta. */
+  @container actions (min-width: 34.5rem) {
+    .actions-row {
+      flex-direction: row;
+      align-items: center;
+      gap: 1.75rem;
+    }
+    .phone-line {
+      align-items: flex-start;
+      padding-left: 1.75rem;
+      border-left: 1px solid hsl(var(--border));
+    }
+  }
+  @container actions-short (min-width: 29rem) {
     .actions-row {
       flex-direction: row;
       align-items: center;

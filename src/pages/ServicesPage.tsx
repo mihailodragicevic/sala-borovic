@@ -104,7 +104,7 @@ const ServicesPage = () => (
           Kompletan meni možemo da pripremimo mi, a možete i deo hrane da obezbedite sami, dok ostatak organizuje sala
           Borović. Ponudu prilagođavamo vašim željama.
         </p>
-        <Actions className="mt-10">
+        <Actions short className="mt-10">
           <Cta to="/kontakt">Pošaljite upit</Cta>
           <PhoneLine />
         </Actions>
@@ -227,7 +227,7 @@ const ServicesPage = () => (
               <li key={item} className="border-b border-border py-5 text-foreground/85">{item}</li>
             ))}
           </ul>
-          <Actions className="mt-10">
+          <Actions short className="mt-10">
             <Cta to="/kontakt" variant="line">Pošaljite upit</Cta>
             <PhoneLine />
           </Actions>

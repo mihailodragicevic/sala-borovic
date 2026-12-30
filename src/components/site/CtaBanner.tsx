@@ -18,7 +18,7 @@ export const CtaBanner = ({
           <span className="h-px flex-1 bg-current" />
         </div>
         <p className="mx-auto mt-6 max-w-[42ch] text-ink-muted">{text}</p>
-        <Actions className="mx-auto mt-10 max-w-[31rem]">
+        <Actions short className="mx-auto mt-10 max-w-[31rem]">
           <Cta to="/kontakt" variant="ink">Proverite termin</Cta>
           <PhoneLine />
         </Actions>

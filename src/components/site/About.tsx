@@ -25,7 +25,7 @@ export const About = () => (
             jedinstveno, pa svaki detalj, od menija do dekoracije, kreiramo u skladu sa vašom vizijom.
           </p>
         </div>
-        <Actions className="mt-10">
+        <Actions short className="mt-10">
           <Cta to="/ponude">Pogledajte ponudu</Cta>
           <PhoneLine label="ili zakažite obilazak" />
         </Actions>
