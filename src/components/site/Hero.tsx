@@ -1,119 +1,84 @@
-import { useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
-import { Images, Phone, Sparkles } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import heroImg from "@/assets/hero-venue.webp";
 import heroImgMobile from "@/assets/responsive/hero-venue-mobile.webp";
 import { PRIMARY_PHONE_HREF } from "@/lib/contact";
+import { Title } from "@/components/motion/Title";
+import { EASE_CURTAIN, EASE_OUT } from "@/components/motion/config";
+import { Cta } from "./Cta";
+
+const facts = [
+  { value: "450", label: "gostiju staje u salu" },
+  { value: "13+", label: "godina iskustva" },
+  { value: "2000+", label: "održanih proslava" },
+  { value: "4,9", label: "prosečna ocena gostiju" },
+];
 
 export const Hero = () => {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-    if (prefersReducedMotion || !supportsHover) {
-      return;
-    }
-
-    let frameId = 0;
-
-    const onMove = (event: MouseEvent) => {
-      if (!ref.current) return;
-
-      if (frameId) {
-        window.cancelAnimationFrame(frameId);
-      }
-
-      frameId = window.requestAnimationFrame(() => {
-        const { innerWidth, innerHeight } = window;
-        const x = (event.clientX / innerWidth - 0.5) * 2;
-        const y = (event.clientY / innerHeight - 0.5) * 2;
-        ref.current?.style.setProperty("--mx", `${x * 18}px`);
-        ref.current?.style.setProperty("--my", `${y * 18}px`);
-      });
-    };
-
-    window.addEventListener("mousemove", onMove, { passive: true });
-
-    return () => {
-      window.removeEventListener("mousemove", onMove);
-      window.cancelAnimationFrame(frameId);
-    };
-  }, []);
+  const ref = useRef<HTMLElement>(null);
+  const reducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const photoY = useTransform(scrollYProgress, [0, 1], reducedMotion ? ["0%", "0%"] : ["0%", "10%"]);
 
   return (
-    <section id="pocetna" ref={ref} className="grain relative flex min-h-screen items-center overflow-hidden">
-      <div
-        className="absolute inset-0 will-change-transform"
-        style={{
-          transform: "translate3d(calc(var(--mx, 0px) * -1), calc(var(--my, 0px) * -1), 0) scale(1.04)",
-        }}
+    <section
+      id="pocetna"
+      ref={ref}
+      className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden lg:grid lg:grid-cols-[1fr_44vw] lg:items-end"
+    >
+      {/* Fotografije su uspravne, pa na velikom ekranu dobijaju uspravan okvir umesto da se razvlače. */}
+      <motion.div
+        className="absolute inset-x-0 top-0 h-[72svh] overflow-hidden lg:bottom-0 lg:left-auto lg:h-auto lg:w-[44vw]"
+        initial={{ clipPath: "inset(0% 0% 100% 0%)" }}
+        animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
+        transition={{ duration: 1.25, ease: EASE_CURTAIN }}
       >
-        <img
-          src={heroImg}
-          srcSet={`${heroImgMobile} 768w, ${heroImg} 1200w`}
-          alt="Svečana sala Borović - elegantan ambijent u Bogatiću"
-          className="absolute inset-0 h-full w-full object-cover"
-          fetchPriority="high"
-          decoding="async"
-          sizes="100vw"
-          width="1200"
-          height="1600"
+        <motion.div className="absolute inset-0" style={{ y: photoY }}>
+          <motion.img
+            src={heroImg}
+            srcSet={`${heroImgMobile} 768w, ${heroImg} 1086w`}
+            sizes="(min-width: 1024px) 44vw, 100vw"
+            alt="Unutrašnjost svečane sale Borović u Bogatiću, postavljeni stolovi i luk od balona"
+            className="h-full w-full object-cover"
+            fetchPriority="high"
+            decoding="async"
+            width="1086"
+            height="1448"
+            initial={{ scale: 1.16 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 2, ease: EASE_OUT }}
+          />
+        </motion.div>
+        <div className="absolute inset-x-0 -bottom-1 top-0 bg-gradient-to-t from-background from-3% via-background/60 via-50% to-background/15 lg:hidden" />
+        <div className="absolute inset-x-0 top-0 hidden h-40 bg-gradient-to-b from-background/80 to-transparent lg:block" />
+      </motion.div>
+      <div className="absolute inset-x-0 top-[calc(72svh-2px)] h-1 bg-background lg:hidden" aria-hidden="true" />
+
+      <div className="relative z-10 px-5 pb-12 pt-[44svh] sm:px-8 lg:pb-14 lg:pl-[max(3rem,calc((100vw-82rem)/2+3rem))] lg:pr-16 lg:pt-36">
+        <Title
+          as="h1"
+          immediate
+          delay={0.35}
+          text={"Sala za svadbe i\u00a0proslave u\u00a0Bogatiću"}
+          className="title-xl max-w-[12ch]"
         />
-        <div className="absolute inset-0" style={{ background: "var(--gradient-hero)" }} />
-        <div className="absolute inset-0 bg-gradient-to-br from-purple/20 via-transparent to-rose/20 mix-blend-overlay" />
-      </div>
+        <p className="lead mt-6 max-w-[34ch] text-foreground/85">
+          Elegantan prostor u srcu Mačve za venčanja, rođendane i sve vaše svečanosti.
+        </p>
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-20 pt-32 lg:px-8">
-        <div className="mx-auto max-w-4xl text-center lg:mx-0 lg:text-left">
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full px-4 py-1.5 glass animate-fade-in">
-            <Sparkles className="h-3.5 w-3.5 text-primary" />
-            <span className="text-xs uppercase tracking-[0.25em] text-foreground/80">Bogatić · Mačva</span>
-          </div>
-
-          <h1 className="font-serif text-5xl leading-[1.02] tracking-tight animate-fade-in sm:text-6xl lg:text-8xl" style={{ animationDelay: "0.1s" }}>
-            Sala za <span className="text-gradient">svadbe i proslave</span> u Bogatiću
-          </h1>
-
-          <h2 className="mx-auto mt-6 max-w-2xl text-lg font-light leading-relaxed text-foreground/80 animate-fade-in lg:mx-0 lg:text-xl" style={{ animationDelay: "0.25s" }}>
-            Elegantan prostor u srcu Mačve za venčanja, rođendane i sve vaše svečanosti
-          </h2>
-
-          <div className="mt-10 flex flex-col items-center gap-4 animate-fade-in sm:flex-row sm:justify-center lg:justify-start" style={{ animationDelay: "0.4s" }}>
-            <Button asChild variant="hero" size="xl" className="animate-pulse-glow">
-              <a href={PRIMARY_PHONE_HREF}>
-                <Phone className="h-5 w-5" />
-                Pozovite nas
-              </a>
-            </Button>
-            <Button asChild variant="glass" size="xl">
-              <Link to="/galerija">
-                <Images className="h-5 w-5" />
-                Pogledaj galeriju
-              </Link>
-            </Button>
-          </div>
-
-          <div className="mx-auto mt-16 grid max-w-3xl grid-cols-2 gap-6 animate-fade-in sm:grid-cols-4 lg:mx-0" style={{ animationDelay: "0.55s" }}>
-            {[
-              { n: "450", l: "Kapacitet gostiju" },
-              { n: "13+", l: "Godina iskustva" },
-              { n: "2000+", l: "Srećnih proslava" },
-              { n: "4.9/5.0", l: "Prosečna ocena" },
-            ].map((stat) => (
-              <div key={stat.l} className="border-border/60 text-center lg:border-l lg:pl-4 lg:text-left">
-                <div className="font-serif text-3xl text-gradient lg:text-4xl">{stat.n}</div>
-                <div className="mt-1 text-xs uppercase tracking-widest text-muted-foreground">{stat.l}</div>
-              </div>
-            ))}
-          </div>
+        <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+          <Cta href={PRIMARY_PHONE_HREF}>Pozovite nas</Cta>
+          <Cta to="/galerija" variant="line">Pogledajte galeriju</Cta>
         </div>
-      </div>
 
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-xs uppercase tracking-[0.4em] text-muted-foreground opacity-70">
-        Skrolujte
+        <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-foreground/20 pt-6 sm:grid-cols-4 lg:mt-16">
+          {facts.map((fact) => (
+            <div key={fact.label} className="flex flex-col-reverse justify-end">
+              <dt className="max-w-[14ch] text-base leading-snug text-foreground/75">{fact.label}</dt>
+              <dd className="font-serif text-3xl leading-tight text-primary">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
