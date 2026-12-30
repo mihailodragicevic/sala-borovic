@@ -1,4 +1,3 @@
-import { Layout } from "@/components/site/Layout";
 import { PageHeader } from "@/components/site/PageHeader";
 import { Seo } from "@/components/site/Seo";
 import {
@@ -75,79 +74,66 @@ const sections = [
   },
 ];
 
+const linkClass = "text-link text-primary";
+
 const PrivacyPolicyPage = () => (
-  <Layout>
+  <>
     <Seo
       title="Politika privatnosti | Svečana sala Borović, Bogatić"
       description="Pročitajte politiku privatnosti sajta Svečane sale Borović u Bogatiću i saznajte kako obrađujemo kontakt podatke, upite i informacije sa sajta."
       pathname="/politika-privatnosti"
     />
     <PageHeader
-      eyebrow="Politika privatnosti"
-      title={<>Vaši podaci i <span className="text-gradient italic">vaša privatnost</span></>}
+      title="Politika privatnosti"
       subtitle="Poslednje ažuriranje: 9. maj 2026. Ovde možete pročitati koje podatke obrađujemo, zašto ih koristimo i koja prava imate."
     />
 
-    <section className="pb-24">
-      <div className="mx-auto max-w-5xl px-5 lg:px-8">
-        <div
-          className="reveal-up rounded-3xl border border-border/60 p-8 shadow-elegant lg:p-12"
-          style={{ background: "var(--gradient-card)" }}
-        >
-          <p className="max-w-3xl text-lg font-light leading-relaxed text-foreground/80">
-            Ova Politika privatnosti odnosi se na sajt Svečane sale Borović i objašnjava kako postupamo sa informacijama
-            koje nam ostavite kada nas kontaktirate ili koristite naš sajt.
-          </p>
-
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-2xl border border-border/60 bg-background/20 p-5">
-              <div className="text-xs uppercase tracking-[0.28em] text-primary/90">Kontakt</div>
-              <div className="mt-3 space-y-2 text-foreground/85">
-                <a href={PRIMARY_PHONE_HREF} className="block transition-colors hover:text-primary">{PRIMARY_PHONE_DISPLAY}</a>
-                <a href={`mailto:${CONTACT_EMAIL}`} className="block transition-colors hover:text-primary">{CONTACT_EMAIL}</a>
-                <div>{CONTACT_ADDRESS}</div>
-              </div>
+    <section className="shell grid gap-14 pb-24 lg:grid-cols-[1.6fr_1fr] lg:gap-24 lg:pb-36">
+      <div>
+        <p className="lead max-w-[56ch]">
+          Ova Politika privatnosti odnosi se na sajt Svečane sale Borović i objašnjava kako postupamo sa informacijama
+          koje nam ostavite kada nas kontaktirate ili koristite naš sajt.
+        </p>
+        {sections.map((section) => (
+          <section key={section.title} className="mt-10 border-t border-border pt-10">
+            <h2 className="font-serif text-2xl leading-snug lg:text-3xl">{section.title}</h2>
+            <div className="mt-4 max-w-[66ch] space-y-4 text-foreground/85">
+              {section.body.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
-            <div className="rounded-2xl border border-border/60 bg-background/20 p-5">
-              <div className="text-xs uppercase tracking-[0.28em] text-primary/90">Treća strana</div>
-              <div className="mt-3 space-y-2 text-foreground/85">
-                <div>Kontakt forma koristi obradu putem Formspree servisa.</div>
-                <a
-                  href="https://formspree.io/legal/privacy-policy/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="block transition-colors hover:text-primary"
-                >
-                  Formspree politika privatnosti
-                </a>
-                <a
-                  href="https://formspree.io/security/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="block transition-colors hover:text-primary"
-                >
-                  Formspree bezbednost i zaštita podataka
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-12 space-y-8">
-            {sections.map((section) => (
-              <section key={section.title} className="border-t border-border/50 pt-8">
-                <h2 className="font-serif text-3xl leading-tight text-foreground">{section.title}</h2>
-                <div className="mt-4 space-y-4 text-base leading-8 text-foreground/78">
-                  {section.body.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
-                </div>
-              </section>
-            ))}
-          </div>
-        </div>
+          </section>
+        ))}
       </div>
+
+      <aside className="space-y-10 lg:sticky lg:top-36 lg:self-start">
+        <div className="border-t border-primary/50 pt-6">
+          <h2 className="font-serif text-2xl">Kontakt</h2>
+          <ul className="mt-4 space-y-2">
+            <li><a href={PRIMARY_PHONE_HREF} className={linkClass}>{PRIMARY_PHONE_DISPLAY}</a></li>
+            <li><a href={`mailto:${CONTACT_EMAIL}`} className={linkClass}>{CONTACT_EMAIL}</a></li>
+            <li>{CONTACT_ADDRESS}</li>
+          </ul>
+        </div>
+        <div className="border-t border-primary/50 pt-6">
+          <h2 className="font-serif text-2xl">Treća strana</h2>
+          <p className="mt-4">Kontakt forma koristi obradu putem Formspree servisa.</p>
+          <ul className="mt-3 space-y-2">
+            <li>
+              <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noreferrer" className={linkClass}>
+                Formspree politika privatnosti
+              </a>
+            </li>
+            <li>
+              <a href="https://formspree.io/security/" target="_blank" rel="noreferrer" className={linkClass}>
+                Formspree bezbednost i zaštita podataka
+              </a>
+            </li>
+          </ul>
+        </div>
+      </aside>
     </section>
-  </Layout>
+  </>
 );
 
 export default PrivacyPolicyPage;
