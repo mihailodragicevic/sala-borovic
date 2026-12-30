@@ -1,7 +1,5 @@
 import { lazy, Suspense, useState } from "react";
 import { z } from "zod";
-import { Facebook, Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
@@ -17,6 +15,7 @@ import {
   PRIMARY_PHONE_HREF,
   PRIMARY_WHATSAPP_HREF,
 } from "@/lib/contact";
+import { ctaClass } from "./Cta";
 
 const PhoneField = lazy(() => import("./PhoneField"));
 
@@ -26,37 +25,23 @@ const schema = z.object({
 
 const emailSchema = z.string().trim().email("Unesite ispravan email");
 
-const contactCards = [
-  {
-    icon: Phone,
-    label: "Telefon",
-    links: [
-      { label: PRIMARY_PHONE_DISPLAY, href: PRIMARY_PHONE_HREF },
-    ],
-  },
-  {
-    icon: MessageCircle,
-    label: "WhatsApp / Viber",
-    links: [
-      { label: PRIMARY_PHONE_DISPLAY, href: PRIMARY_WHATSAPP_HREF },
-    ],
-  },
-  {
-    icon: MapPin,
-    label: "Adresa",
-    links: [{ label: CONTACT_ADDRESS, href: CONTACT_MAPS_HREF }],
-  },
-  {
-    icon: Mail,
-    label: "Email",
-    links: [{ label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` }],
-  },
+const contactDetails = [
+  { label: "WhatsApp i Viber", value: PRIMARY_PHONE_DISPLAY, href: PRIMARY_WHATSAPP_HREF },
+  { label: "Email", value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
+  { label: "Adresa", value: CONTACT_ADDRESS, href: CONTACT_MAPS_HREF },
 ];
 
 const socialLinks = [
-  { icon: Instagram, label: "Instagram", href: INSTAGRAM_HREF },
-  { icon: Facebook, label: "Facebook", href: FACEBOOK_HREF },
+  { label: "Instagram", href: INSTAGRAM_HREF },
+  { label: "Facebook", href: FACEBOOK_HREF },
 ];
+
+const fieldClass =
+  "rounded-none border-0 border-b border-input bg-transparent px-0 text-lg md:text-lg focus-visible:border-primary focus-visible:ring-0 focus-visible:ring-offset-0";
+const errorClass = "border-destructive focus-visible:border-destructive";
+
+const FieldError = ({ id, children }: { id: string; children: string }) =>
+  children ? <p id={id} className="mt-2 text-base text-destructive">{children}</p> : null;
 
 export const Contact = () => {
   const [name, setName] = useState("");
@@ -162,7 +147,7 @@ export const Contact = () => {
       if (!response.ok) {
         const errorMessage =
           result?.errors?.[0]?.message ||
-          "Doslo je do greske prilikom slanja. Pokusajte ponovo ili nas pozovite.";
+          "Poruka nije poslata. Pokušajte ponovo ili nas pozovite.";
 
         setSubmitError(errorMessage);
         toast.error("Slanje nije uspelo", {
@@ -172,8 +157,8 @@ export const Contact = () => {
         return;
       }
 
-      toast.success("Zahtev je uspesno poslat", {
-        description: "Hvala vam. Javicemo se u najkracem roku.",
+      toast.success("Upit je poslat", {
+        description: "Hvala vam. Javićemo se u najkraćem roku.",
         position: "top-center",
       });
       setName("");
@@ -187,7 +172,7 @@ export const Contact = () => {
       setPhoneError("");
       setSubmitError("");
     } catch {
-      const errorMessage = "Veza sa serverom nije uspela. Pokusajte ponovo za nekoliko minuta.";
+      const errorMessage = "Veza sa serverom nije uspela. Pokušajte ponovo za nekoliko minuta.";
       setSubmitError(errorMessage);
       toast.error("Slanje nije uspelo", {
         description: errorMessage,
@@ -199,165 +184,151 @@ export const Contact = () => {
   };
 
   return (
-    <section id="kontakt" className="relative pb-28 lg:pb-36">
-      <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-5">
-          <div className="reveal-up space-y-4 lg:col-span-2">
-            {contactCards.map((card) => (
-              <div
-                key={card.label}
-                className="flex items-center gap-5 rounded-2xl border border-border/60 p-5 hover-lift hover:border-primary/60"
-                style={{ background: "var(--gradient-card)" }}
-              >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-primary/30 bg-gradient-primary/15 shadow-glow">
-                  <card.icon className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <div className="text-xs uppercase tracking-widest text-muted-foreground">{card.label}</div>
-                  <div className="font-sans text-lg font-medium leading-snug tracking-[0.02em] sm:text-xl">
-                    {card.links.map((link) => (
-                      <a key={link.href} href={link.href} className="block transition-colors hover:text-primary">
-                        {link.label}
-                      </a>
-                    ))}
-                  </div>
-                </div>
+    <section id="kontakt" className="pb-24 lg:pb-36">
+      <div className="shell grid gap-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
+        <div>
+          <a href={PRIMARY_PHONE_HREF} className="group block border-t border-primary/60 pt-6">
+            <span className="text-foreground/75">Telefon</span>
+            <span className="mt-1 block whitespace-nowrap font-serif text-[clamp(1.75rem,1.2rem+2vw,2.5rem)] leading-tight text-primary transition-colors group-hover:text-foreground">
+              {PRIMARY_PHONE_DISPLAY}
+            </span>
+          </a>
+
+          <dl className="mt-8">
+            {contactDetails.map((detail) => (
+              <div key={detail.label} className="border-t border-border py-5">
+                <dt className="text-foreground/75">{detail.label}</dt>
+                <dd className="mt-1 text-xl">
+                  <a
+                    href={detail.href}
+                    {...(detail.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+                    className="transition-colors hover:text-primary"
+                  >
+                    {detail.value}
+                  </a>
+                </dd>
               </div>
             ))}
-
-            <div
-              className="rounded-2xl border border-border/60 p-5 hover-lift hover:border-primary/60"
-              style={{ background: "var(--gradient-card)" }}
-            >
-              <div className="text-xs uppercase tracking-widest text-muted-foreground">Drustvene mreze</div>
-              <div className="mt-4 flex items-center gap-3">
+            <div className="border-y border-border py-5">
+              <dt className="text-foreground/75">Društvene mreže</dt>
+              <dd className="mt-1 flex gap-6 text-xl">
                 {socialLinks.map((social) => (
                   <a
                     key={social.label}
                     href={social.href}
                     target="_blank"
                     rel="noreferrer"
-                    aria-label={social.label}
-                    className="group flex h-12 w-12 items-center justify-center rounded-full border border-border/70 bg-background/30 text-foreground/80 transition-all duration-300 hover:-translate-y-1 hover:border-primary/70 hover:text-primary hover:shadow-glow"
+                    className="transition-colors hover:text-primary"
                   >
-                    <social.icon className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
+                    {social.label}
                   </a>
                 ))}
-              </div>
+              </dd>
             </div>
-          </div>
-
-          <div className="reveal-up lg:col-span-3">
-            <div
-              className="rounded-3xl border border-border/60 p-8 shadow-elegant lg:p-10"
-              style={{ background: "var(--gradient-card)" }}
-            >
-              <h3 className="font-serif text-3xl">Posaljite zahtev za poziv</h3>
-              <p className="mt-2 text-foreground/70">Ostavite vase ime i broj telefona - javljamo se u najkracem roku.</p>
-
-              <form onSubmit={submit} noValidate className="mt-8 space-y-4">
-                <input
-                  type="text"
-                  name="_gotcha"
-                  value={honeypot}
-                  onChange={(e) => setHoneypot(e.target.value)}
-                  tabIndex={-1}
-                  autoComplete="off"
-                  className="hidden"
-                  aria-hidden="true"
-                />
-
-                <div className="space-y-2">
-                  <label htmlFor="contact-name" className="block text-sm font-medium text-foreground/88">
-                    Ime i prezime *
-                  </label>
-                  <Input
-                    id="contact-name"
-                    name="name"
-                    value={name}
-                    onChange={(e) => {
-                      setName(e.target.value);
-                      if (e.target.value.trim()) {
-                        setNameError("");
-                      }
-                    }}
-                    placeholder="Unesite ime i prezime"
-                    className={`h-12 bg-background/40 ${nameError ? "border-red-500 focus-visible:ring-red-500/30" : ""}`}
-                    maxLength={80}
-                  />
-                  {nameError && <p className="text-sm font-medium text-red-500">{nameError}</p>}
-                </div>
-
-                <div className="space-y-2">
-                  <label htmlFor="contact-email" className="block text-sm font-medium text-foreground/88">
-                    Email (Opciono)
-                  </label>
-                  <Input
-                    id="contact-email"
-                    name="email"
-                    value={email}
-                    onChange={(e) => {
-                      setEmail(e.target.value);
-                      setEmailError("");
-                    }}
-                    type="email"
-                    placeholder="ime.prezime@email.com"
-                    className={`h-12 bg-background/40 ${emailError ? "border-red-500 focus-visible:ring-red-500/30" : ""}`}
-                  />
-                  {emailError && <p className="text-sm font-medium text-red-500">{emailError}</p>}
-                </div>
-
-                <div className="space-y-2">
-                  <label htmlFor="contact-phone" className="block text-sm font-medium text-foreground/88">
-                    Broj telefona *
-                  </label>
-                  <Suspense
-                    fallback={
-                      <div className="h-12 animate-pulse rounded-[0.9rem] border border-border/90 bg-background/40" />
-                    }
-                  >
-                    <PhoneField value={phoneValue} onChange={handlePhoneChange} hasError={Boolean(phoneError)} />
-                  </Suspense>
-                  {phoneError && <p className="mt-1.5 text-sm font-medium text-red-500">{phoneError}</p>}
-                </div>
-
-                <div className="space-y-2">
-                  <label htmlFor="contact-description" className="block text-sm font-medium text-foreground/88">
-                    Opis proslave (Opciono)
-                  </label>
-                  <Textarea
-                    id="contact-description"
-                    name="opis_gosta"
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
-                    placeholder="Unesite kratak opis"
-                    className="min-h-32 resize-y bg-background/40"
-                    maxLength={500}
-                  />
-                </div>
-
-                {submitError && (
-                  <div className="rounded-2xl border border-red-500/35 bg-red-500/10 px-4 py-3 text-sm text-red-100">
-                    {submitError}
-                  </div>
-                )}
-
-                <Button type="submit" variant="hero" size="xl" className="w-full" disabled={isSubmitting}>
-                  {isSubmitting ? "Saljemo zahtev..." : "Posaljite zahtev"}
-                </Button>
-              </form>
-
-              <div className="mt-8 aspect-[16/9] overflow-hidden rounded-2xl border border-border/60">
-                <iframe
-                  title="Lokacija Svecana sala Borovic Bogatic"
-                  src={CONTACT_MAPS_EMBED}
-                  className="h-full w-full grayscale-[40%] contrast-110"
-                  loading="lazy"
-                />
-              </div>
-            </div>
-          </div>
+          </dl>
         </div>
+
+        <div className="bg-card p-6 sm:p-10 lg:p-14">
+          <h2 className="title-md">Pošaljite upit</h2>
+          <p className="mt-3 text-foreground/80">Ostavite ime i broj telefona i javljamo se u najkraćem roku.</p>
+
+          <form onSubmit={submit} noValidate className="mt-10 space-y-8">
+            <input
+              type="text"
+              name="_gotcha"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              className="hidden"
+              aria-hidden="true"
+            />
+
+            <div>
+              <label htmlFor="contact-name" className="block text-foreground/85">Ime i prezime</label>
+              <Input
+                id="contact-name"
+                name="name"
+                autoComplete="name"
+                value={name}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  if (e.target.value.trim()) {
+                    setNameError("");
+                  }
+                }}
+                aria-invalid={Boolean(nameError)}
+                aria-describedby={nameError ? "contact-name-error" : undefined}
+                className={`h-12 ${fieldClass} ${nameError ? errorClass : ""}`}
+                maxLength={80}
+              />
+              <FieldError id="contact-name-error">{nameError}</FieldError>
+            </div>
+
+            <div>
+              <label htmlFor="contact-phone" className="block text-foreground/85">Broj telefona</label>
+              <Suspense fallback={<div className="h-12 border-b border-input" />}>
+                <PhoneField value={phoneValue} onChange={handlePhoneChange} hasError={Boolean(phoneError)} />
+              </Suspense>
+              <FieldError id="contact-phone-error">{phoneError}</FieldError>
+            </div>
+
+            <div>
+              <label htmlFor="contact-email" className="block text-foreground/85">Email (nije obavezno)</label>
+              <Input
+                id="contact-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  setEmailError("");
+                }}
+                aria-invalid={Boolean(emailError)}
+                aria-describedby={emailError ? "contact-email-error" : undefined}
+                className={`h-12 ${fieldClass} ${emailError ? errorClass : ""}`}
+              />
+              <FieldError id="contact-email-error">{emailError}</FieldError>
+            </div>
+
+            <div>
+              <label htmlFor="contact-description" className="block text-foreground/85">
+                O proslavi (nije obavezno)
+              </label>
+              <Textarea
+                id="contact-description"
+                name="opis_gosta"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                placeholder="Datum, broj gostiju, vrsta proslave"
+                className={`min-h-28 resize-y ${fieldClass}`}
+                maxLength={500}
+              />
+            </div>
+
+            {submitError && (
+              <p role="alert" className="border-l-2 border-destructive pl-4 text-foreground">{submitError}</p>
+            )}
+
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className={ctaClass("gold", "lg", "w-full disabled:pointer-events-none disabled:opacity-60 sm:w-auto sm:min-w-[16rem]")}
+            >
+              {isSubmitting ? "Šaljemo upit…" : "Pošaljite upit"}
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div className="shell mt-16 lg:mt-24">
+        <iframe
+          title="Lokacija svečane sale Borović u Bogatiću"
+          src={CONTACT_MAPS_EMBED}
+          className="h-[24rem] w-full border-0 grayscale-[35%] lg:h-[32rem]"
+          loading="lazy"
+        />
       </div>
     </section>
   );
