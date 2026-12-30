@@ -92,7 +92,7 @@ const prettifyFilename = (filename: string) =>
     .replace(/[-_]+/g, " ")
     .replace(/\s+/g, " ")
     .trim()
-    .replace(/\b\w/g, (char) => char.toUpperCase());
+    .replace(/^./, (char) => char.toUpperCase());
 
 const compareByPreferredOrder = (a: string, b: string) => {
   const aIndex = preferredOrder.indexOf(a);
@@ -132,7 +132,7 @@ const collected: CollectedImage[] = Object.entries(imageModules)
   })
   .map(({ filename, src }) => {
     const category = classifyByName(filename);
-    const isImg = /^img-/i.test(filename);
+    const isImg = /-(img-)?\d+\.webp$/i.test(filename);
     return {
       key: filename,
       src,

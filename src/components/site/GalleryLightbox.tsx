@@ -1,66 +1,119 @@
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { useEffect, useRef, useState } from "react";
+import * as DialogPrimitive from "@radix-ui/react-dialog";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { galleryImages } from "@/lib/galleryImages";
+import { EASE_OUT } from "@/components/motion/config";
 
 type GalleryLightboxProps = {
-  isOpen: boolean;
-  selectedImageIndex: number | null;
-  onOpenChange: (open: boolean) => void;
-  onClose: () => void;
-  onPrevious: () => void;
-  onNext: () => void;
+  index: number | null;
+  onChange: (index: number | null) => void;
 };
 
-export const GalleryLightbox = ({
-  isOpen,
-  selectedImageIndex,
-  onOpenChange,
-  onClose,
-  onPrevious,
-  onNext,
-}: GalleryLightboxProps) => (
-  <Dialog open={isOpen} onOpenChange={onOpenChange}>
-    <DialogContent className="fixed inset-0 z-50 m-0 flex max-h-none max-w-none translate-x-0 translate-y-0 items-center justify-center border-none bg-black/95 p-0 shadow-none">
-      {selectedImageIndex !== null && (
-        <div className="relative flex h-full w-full items-center justify-center px-4 py-8 sm:px-8">
-          <button
-            onClick={onClose}
-            className="absolute right-4 top-4 z-50 rounded-full bg-black/50 p-2 text-white transition-colors hover:bg-black/70"
-            aria-label="Zatvori galeriju"
-          >
-            <X className="h-6 w-6" />
-          </button>
+const slide = {
+  enter: (direction: number) => ({ x: direction * 80, opacity: 0 }),
+  center: { x: 0, opacity: 1 },
+  exit: (direction: number) => ({ x: direction * -80, opacity: 0 }),
+};
 
-          <button
-            onClick={onPrevious}
-            className="absolute left-4 top-1/2 z-50 -translate-y-1/2 rounded-full bg-black/50 p-3 text-white transition-colors hover:bg-black/70"
-            aria-label="Prethodna slika"
-          >
-            <ChevronLeft className="h-6 w-6" />
-          </button>
+const controlClass =
+  "flex h-12 w-12 items-center justify-center text-foreground/85 transition-colors hover:text-primary";
 
-          <button
-            onClick={onNext}
-            className="absolute right-4 top-1/2 z-50 -translate-y-1/2 rounded-full bg-black/50 p-3 text-white transition-colors hover:bg-black/70"
-            aria-label="Sledeca slika"
-          >
-            <ChevronRight className="h-6 w-6" />
-          </button>
+export const GalleryLightbox = ({ index, onChange }: GalleryLightboxProps) => {
+  const [direction, setDirection] = useState(0);
+  const returnFocusTo = useRef<HTMLElement | null>(null);
+  const isOpen = index !== null;
 
-          <div className="flex h-[78vh] w-full max-w-[1200px] items-center justify-center">
-            <img
-              src={galleryImages[selectedImageIndex].src}
-              alt={galleryImages[selectedImageIndex].alt}
-              decoding="async"
-              className="h-full w-auto max-w-full rounded-2xl object-contain"
-            />
-          </div>
+  const go = (step: number) => {
+    if (index === null) return;
+    setDirection(step);
+    onChange((index + step + galleryImages.length) % galleryImages.length);
+  };
 
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-lg bg-black/70 px-4 py-2 text-white">
-            {selectedImageIndex + 1} / {galleryImages.length}
-          </div>
-        </div>
-      )}
-    </DialogContent>
-  </Dialog>
-);
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "ArrowLeft") go(-1);
+      if (event.key === "ArrowRight") go(1);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  });
+
+  const image = index === null ? null : galleryImages[index];
+
+  return (
+    <DialogPrimitive.Root
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          setDirection(0);
+          onChange(null);
+        }
+      }}
+    >
+      <DialogPrimitive.Portal>
+        <DialogPrimitive.Overlay className="fixed inset-0 z-[60] bg-deep/95 data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+        <DialogPrimitive.Content
+          aria-describedby={undefined}
+          onOpenAutoFocus={() => {
+            returnFocusTo.current = document.activeElement as HTMLElement | null;
+          }}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            returnFocusTo.current?.focus({ preventScroll: true });
+          }}
+          className="fixed inset-0 z-[60] flex flex-col outline-none"
+        >
+          <DialogPrimitive.Title className="sr-only">Fotografije sale</DialogPrimitive.Title>
+          {image && (
+            <MotionConfig reducedMotion="user">
+              <div className="flex items-center justify-between px-3 pt-3 sm:px-6">
+                <span className="pl-3 text-foreground/80">
+                  {image.index + 1} od {galleryImages.length}
+                </span>
+                <DialogPrimitive.Close className={controlClass} aria-label="Zatvori galeriju">
+                  <X className="h-6 w-6" strokeWidth={1.5} />
+                </DialogPrimitive.Close>
+              </div>
+
+              <div className="relative min-h-0 flex-1 overflow-hidden">
+                <AnimatePresence initial={false} custom={direction}>
+                  <motion.img
+                    key={image.key}
+                    src={image.src}
+                    alt={image.alt}
+                    draggable={false}
+                    custom={direction}
+                    variants={slide}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{ duration: 0.4, ease: EASE_OUT }}
+                    drag="x"
+                    dragConstraints={{ left: 0, right: 0 }}
+                    dragElastic={0.6}
+                    onDragEnd={(_, info) => {
+                      if (info.offset.x < -70 || info.velocity.x < -500) go(1);
+                      else if (info.offset.x > 70 || info.velocity.x > 500) go(-1);
+                    }}
+                    className="absolute inset-0 m-auto max-h-full max-w-full cursor-grab touch-pan-y select-none px-3 active:cursor-grabbing sm:px-20"
+                  />
+                </AnimatePresence>
+              </div>
+
+              <div className="flex items-center justify-center gap-6 py-3 sm:py-5">
+                <button type="button" onClick={() => go(-1)} className={controlClass} aria-label="Prethodna fotografija">
+                  <ChevronLeft className="h-7 w-7" strokeWidth={1.25} />
+                </button>
+                <button type="button" onClick={() => go(1)} className={controlClass} aria-label="Sledeća fotografija">
+                  <ChevronRight className="h-7 w-7" strokeWidth={1.25} />
+                </button>
+              </div>
+            </MotionConfig>
+          )}
+        </DialogPrimitive.Content>
+      </DialogPrimitive.Portal>
+    </DialogPrimitive.Root>
+  );
+};
